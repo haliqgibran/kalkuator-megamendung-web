@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mega Mendung Smart Calculator berbasis Flask.">
+  <title>Mega Mendung Smart Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button class="icon-button" id="sidebarToggle" type="button" aria-label="Buka menu">☰</button>
+    <div class="mobile-brand">
+      <span class="brand-mark">MM</span>
+      <span>Mega Mendung</span>
+    </div>
+    <button class="theme-toggle small" id="themeToggleMobile" type="button" aria-label="Ganti mode">☾</button>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">MM</div>
+        <div>
+          <h1>Mega Mendung</h1>
+          <p>Mega Mendung Smart Calculator</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Menu utama">
+        <button class="nav-link active" type="button" data-section="home"><span class="nav-symbol">⌂</span><span>Beranda</span></button>
+        <button class="nav-link" type="button" data-section="arithmetic"><img src="{{ url_for('static', filename='img/icons/arithmetic.png') }}" alt="" class="nav-logo"><span>Aritmatika</span></button>
+        <button class="nav-link" type="button" data-section="logic"><img src="{{ url_for('static', filename='img/icons/logic.png') }}" alt="" class="nav-logo"><span>Logika</span></button>
+        <button class="nav-link" type="button" data-section="base"><span class="nav-binary">101<br>010</span><span>Basis Bilangan</span></button>
+        <button class="nav-link" type="button" data-section="temperature"><img src="{{ url_for('static', filename='img/icons/temperature.png') }}" alt="" class="nav-logo"><span>Suhu</span></button>
+        <button class="nav-link" type="button" data-section="currency"><img src="{{ url_for('static', filename='img/icons/currency.png') }}" alt="" class="nav-logo"><span>Mata Uang</span></button>
+        <button class="nav-link" type="button" data-section="bonus"><img src="{{ url_for('static', filename='img/icons/bonus.png') }}" alt="" class="nav-logo"><span>Bonus</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle" type="button">☾ Mode Gelap</button>
+        <p>Original CSS/SVG cloud pattern, ringan, dan responsif.</p>
+        <p class="student-name">Moch Haliq Gibran</p>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <section class="page-section active" id="section-home">
+        <div class="hero-card cloud-accent">
+          <span class="eyebrow">Python Flask • Jinja2 • Bootstrap 5</span>
+          <h2>Mega Mendung</h2>
+          <h3>Mega Mendung Smart Calculator</h3>
+          <p>Kalkulator canggih berbasis Flask dengan sentuhan visual Mega Mendung yang modern, responsif, dan informatif.</p>
+          <p class="student-identity"><strong>Identitas:</strong> Moch Haliq Gibran</p>
+          <div class="hero-actions">
+            <button class="primary-action" type="button" data-section-jump="arithmetic">Mulai Menghitung</button>
+            <button class="secondary-action" type="button" data-section-jump="base">Coba Transformasi</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><strong>8</strong><span>Operasi Aritmatika</span></div>
+          <div class="stat-card"><strong>6</strong><span>Operator Logika</span></div>
+          <div class="stat-card"><strong>4</strong><span>Jenis Transformasi</span></div>
+          <div class="stat-card"><strong>Aktif</strong><span>History Perhitungan</span></div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><img src="{{ url_for('static', filename='img/icons/arithmetic.png') }}" alt=""></div>
+            <h4>Aritmatika</h4>
+            <p>Penjumlahan, pengurangan, perkalian, pembagian, pangkat, akar, modulus, dan floor division.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><img src="{{ url_for('static', filename='img/icons/logic.png') }}" alt=""></div>
+            <h4>Operator Logika</h4>
+            <p>AND, OR, NOT, XOR, NAND, dan NOR dengan input True/False atau 1/0.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><span>101<br>010</span></div>
+            <h4>Transformasi Bilangan</h4>
+            <p>Konversi Decimal, Binary, Octal, Hexadecimal, suhu, dan mata uang statis.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><img src="{{ url_for('static', filename='img/icons/bonus.png') }}" alt=""></div>
+            <h4>Bonus</h4>
+            <p>Faktorial dan Fibonacci dengan validasi bilangan bulat non-negatif.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="section-arithmetic">
+        <div class="calculator-card">
+          <div class="section-heading">
+            <span>Aritmatika</span>
+            <h2>Operasi Aritmatika</h2>
+            <p>Hitung angka dengan validasi pembagian nol, modulus nol, floor division nol, dan akar negatif.</p>
+          </div>
+          <form class="calculator-form" id="arithmeticForm" data-calculator="arithmetic">
+            <label>Jenis Operasi
+              <select name="operation" id="arithmeticOperation" required>
+                <option value="add">Penjumlahan (+)</option>
+                <option value="subtract">Pengurangan (-)</option>
+                <option value="multiply">Perkalian (×)</option>
+                <option value="divide">Pembagian (÷)</option>
+                <option value="power">Pangkat</option>
+                <option value="sqrt">Akar Kuadrat</option>
+                <option value="modulus">Modulus (%)</option>
+                <option value="floor_division">Floor Division (//)</option>
+              </select>
+            </label>
+            <div class="form-grid two">
+              <label>Angka Pertama
+                <input type="number" name="number_a" step="any" placeholder="Contoh: 10" required>
+              </label>
+              <label id="arithmeticSecondInput">Angka Kedua
+                <input type="number" name="number_b" step="any" placeholder="Contoh: 30">
+              </label>
+            </div>
+            <button class="primary-action" type="submit">Hitung Aritmatika</button>
+          </form>
+        </div>
+        <div class="result-card" id="arithmeticResult"></div>
+      </section>
+
+      <section class="page-section" id="section-logic">
+        <div class="calculator-card">
+          <div class="section-heading">
+            <span>Logika</span>
+            <h2>Operator Logika</h2>
+            <p>Masukkan True/False atau 1/0. Setiap hasil menampilkan ekspresi dan langkah evaluasi.</p>
+          </div>
+          <form class="calculator-form" id="logicForm" data-calculator="logic">
+            <label>Operator
+              <select name="operation" id="logicOperation" required>
+                <option value="and">AND</option>
+                <option value="or">OR</option>
+                <option value="not">NOT</option>
+                <option value="xor">XOR</option>
+                <option value="nand">NAND</option>
+                <option value="nor">NOR</option>
+              </select>
+            </label>
+            <div class="form-grid two">
+              <label>Input A
+                <input type="text" name="logic_a" placeholder="True / False / 1 / 0" required>
+              </label>
+              <label id="logicSecondInput">Input B
+                <input type="text" name="logic_b" placeholder="True / False / 1 / 0">
+              </label>
+            </div>
+            <button class="primary-action" type="submit">Evaluasi Logika</button>
+          </form>
+        </div>
+        <div class="result-card" id="logicResult"></div>
+      </section>
+
+      <section class="page-section" id="section-base">
+        <div class="calculator-card">
+          <div class="section-heading">
+            <span>Transformasi</span>
+            <h2>Konversi Basis Bilangan</h2>
+            <p>Konversi Decimal, Binary, Octal, dan Hexadecimal secara dua arah dengan validasi digit.</p>
+          </div>
+          <form class="calculator-form" id="baseForm" data-calculator="base">
+            <label>Bilangan
+              <input type="text" name="base_value" placeholder="Contoh: 1010, 17, FF" required>
+            </label>
+            <div class="form-grid two">
+              <label>Dari Basis
+                <select name="from_base" required>
+                  <option value="decimal">Decimal</option>
+                  <option value="binary">Binary</option>
+                  <option value="octal">Octal</option>
+                  <option value="hexadecimal">Hexadecimal</option>
+                </select>
+              </label>
+              <label>Ke Basis
+                <select name="to_base" required>
+                  <option value="binary">Binary</option>
+                  <option value="decimal">Decimal</option>
+                  <option value="octal">Octal</option>
+                  <option value="hexadecimal">Hexadecimal</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary-action" type="submit">Konversi Basis</button>
+          </form>
+        </div>
+        <div class="result-card" id="baseResult"></div>
+      </section>
+
+      <section class="page-section" id="section-temperature">
+        <div class="calculator-card">
+          <div class="section-heading">
+            <span>Transformasi</span>
+            <h2>Konversi Suhu</h2>
+            <p>Konversi Celcius, Fahrenheit, Kelvin, dan Reamur lengkap dengan rumus.</p>
+          </div>
+          <form class="calculator-form" id="temperatureForm" data-calculator="temperature">
+            <label>Nilai Suhu
+              <input type="number" name="temperature_value" step="any" placeholder="Contoh: 32" required>
+            </label>
+            <div class="form-grid two">
+              <label>Dari Satuan
+                <select name="from_temperature" required>
+                  <option value="celsius">Celcius</option>
+                  <option value="fahrenheit">Fahrenheit</option>
+                  <option value="kelvin">Kelvin</option>
+                  <option value="reamur">Reamur</option>
+                </select>
+              </label>
+              <label>Ke Satuan
+                <select name="to_temperature" required>
+                  <option value="fahrenheit">Fahrenheit</option>
+                  <option value="celsius">Celcius</option>
+                  <option value="kelvin">Kelvin</option>
+                  <option value="reamur">Reamur</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary-action" type="submit">Konversi Suhu</button>
+          </form>
+        </div>
+        <div class="result-card" id="temperatureResult"></div>
+      </section>
+
+      <section class="page-section" id="section-currency">
+        <div class="calculator-card">
+          <div class="section-heading">
+            <span>Transformasi</span>
+            <h2>Konversi Mata Uang</h2>
+            <p>Gunakan rate statis sehingga aplikasi tetap berjalan tanpa API eksternal.</p>
+          </div>
+          <form class="calculator-form" id="currencyForm" data-calculator="currency">
+            <label>Nominal
+              <input type="number" name="currency_amount" step="any" min="0" placeholder="Contoh: 100000" required>
+            </label>
+            <div class="form-grid two">
+              <label>Dari Mata Uang
+                <select name="from_currency" required>
+                  <option value="IDR">IDR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="SGD">SGD</option>
+                  <option value="JPY">JPY</option>
+                  <option value="MYR">MYR</option>
+                </select>
+              </label>
+              <label>Ke Mata Uang
+                <select name="to_currency" required>
+                  <option value="USD">USD</option>
+                  <option value="IDR">IDR</option>
+                  <option value="EUR">EUR</option>
+                  <option value="SGD">SGD</option>
+                  <option value="JPY">JPY</option>
+                  <option value="MYR">MYR</option>
+                </select>
+              </label>
+            </div>
+            <div class="rate-note">
+              Rate utama: 1 USD = 15500 IDR, 1 EUR = 16800 IDR, 1 SGD = 11500 IDR.
+            </div>
+            <button class="primary-action" type="submit">Konversi Mata Uang</button>
+          </form>
+        </div>
+        <div class="result-card" id="currencyResult"></div>
+      </section>
+
+      <section class="page-section" id="section-bonus">
+        <div class="calculator-card">
+          <div class="section-heading">
+            <span>Bonus</span>
+            <h2>Faktorial dan Fibonacci</h2>
+            <p>Input harus bilangan bulat non-negatif dan dibatasi agar aplikasi tetap responsif.</p>
+          </div>
+          <form class="calculator-form" id="bonusForm" data-calculator="bonus">
+            <label>Fitur Bonus
+              <select name="operation" required>
+                <option value="factorial">Faktorial</option>
+                <option value="fibonacci">Fibonacci</option>
+              </select>
+            </label>
+            <label>Bilangan n
+              <input type="number" name="bonus_number" step="1" min="0" max="100" placeholder="Contoh: 7" required>
+            </label>
+            <button class="primary-action" type="submit">Hitung Bonus</button>
+          </form>
+        </div>
+        <div class="result-card" id="bonusResult"></div>
+      </section>
+    </main>
+
+    <aside class="history-panel">
+      <div class="history-header">
+        <div>
+          <span>Riwayat</span>
+          <h2>History</h2>
+        </div>
+        <button class="clear-history" type="button" id="clearHistory">Bersihkan</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </aside>
+  </div>
+
+  <script>
+    window.MEGA_MENDUNG_INITIAL_HISTORY = {{ history|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

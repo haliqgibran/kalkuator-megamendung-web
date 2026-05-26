@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <defs>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#00051f" flood-opacity="0.55"/>
+    </filter>
+    <g id="cloudA" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)">
+      <path d="M-38 128 C28 92 86 92 130 126 C161 151 203 153 236 128 C281 94 346 92 392 130 C427 158 476 158 514 128 C546 102 596 94 646 122 L646 170 C590 150 544 154 512 184 C474 221 412 219 375 184 C342 153 292 151 257 184 C218 221 155 219 117 184 C81 151 30 149 -38 184 Z" fill="#03071f" stroke="#f6fbff" stroke-width="9"/>
+      <path d="M12 132 C58 112 97 112 128 137 C158 162 203 164 236 139 C279 106 335 107 376 139 C411 166 464 166 499 139 C526 118 568 111 614 132" fill="none" stroke="#58d7ff" stroke-width="7"/>
+      <path d="M36 166 C73 148 108 149 135 172 C164 196 204 197 235 173 C272 144 323 143 360 173 C393 198 442 198 476 173 C505 151 545 147 586 166" fill="none" stroke="#0c5bdf" stroke-width="15"/>
+      <path d="M36 166 C73 148 108 149 135 172 C164 196 204 197 235 173 C272 144 323 143 360 173 C393 198 442 198 476 173 C505 151 545 147 586 166" fill="none" stroke="#c6eeff" stroke-width="5"/>
+      <path d="M112 117 c3 -29 45 -39 62 -12 c13 21 -4 48 -30 48 c-15 0 -27 -8 -33 -20" fill="none" stroke="#e9fbff" stroke-width="7"/>
+      <path d="M309 129 c8 -25 44 -31 59 -8 c12 18 0 42 -23 47" fill="none" stroke="#e9fbff" stroke-width="7"/>
+      <path d="M490 116 c10 -26 50 -27 63 -2 c10 19 -3 42 -26 44" fill="none" stroke="#e9fbff" stroke-width="7"/>
+    </g>
+    <g id="cloudB" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)">
+      <path d="M-18 95 C36 64 82 65 118 94 C146 117 181 118 211 95 C251 64 311 63 351 98 C380 124 424 125 456 99 C494 69 553 66 602 94 L602 140 C554 124 511 128 479 153 C436 187 379 187 340 153 C307 124 258 124 225 153 C185 188 130 187 92 153 C62 128 24 124 -18 146 Z" fill="#06104a" stroke="#f9fdff" stroke-width="8"/>
+      <path d="M19 101 C55 84 91 84 119 108 C147 132 184 132 212 109 C250 78 306 79 342 110 C374 137 419 137 451 111 C488 82 537 79 575 101" fill="none" stroke="#2d89ff" stroke-width="13"/>
+      <path d="M19 101 C55 84 91 84 119 108 C147 132 184 132 212 109 C250 78 306 79 342 110 C374 137 419 137 451 111 C488 82 537 79 575 101" fill="none" stroke="#dff8ff" stroke-width="5"/>
+      <path d="M88 86 c7 -23 42 -25 52 -3 c8 17 -4 35 -23 35" fill="none" stroke="#dff8ff" stroke-width="6"/>
+      <path d="M276 95 c7 -25 44 -27 55 -5 c8 18 -5 38 -25 39" fill="none" stroke="#dff8ff" stroke-width="6"/>
+      <path d="M433 93 c8 -22 40 -23 49 -3 c8 16 -4 34 -22 36" fill="none" stroke="#dff8ff" stroke-width="6"/>
+    </g>
+  </defs>
+
+  <rect width="900" height="520" fill="none"/>
+  <g opacity="0.98">
+    <use href="#cloudA" x="-95" y="-42"/>
+    <use href="#cloudB" x="390" y="-26"/>
+    <use href="#cloudB" x="-210" y="142" transform="scale(1.08)"/>
+    <use href="#cloudA" x="345" y="112" transform="scale(.92)"/>
+    <use href="#cloudA" x="-20" y="286" transform="scale(.88)"/>
+    <use href="#cloudB" x="438" y="306" transform="scale(1.02)"/>
+
+    <path d="M-22 56 C52 25 102 26 146 57 C178 80 222 83 258 58 C292 33 347 26 402 52" fill="none" stroke="#65dcff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-22 56 C52 25 102 26 146 57 C178 80 222 83 258 58 C292 33 347 26 402 52" fill="none" stroke="#f5fcff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M578 248 C632 222 686 223 727 252 C760 276 807 277 848 250 C877 232 906 226 934 232" fill="none" stroke="#65dcff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M578 248 C632 222 686 223 727 252 C760 276 807 277 848 250 C877 232 906 226 934 232" fill="none" stroke="#f5fcff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M225 421 C275 392 328 394 368 424 C397 446 440 448 472 424 C513 393 570 391 615 421" fill="none" stroke="#0c5bdf" stroke-width="17" stroke-linecap="round"/>
+    <path d="M225 421 C275 392 328 394 368 424 C397 446 440 448 472 424 C513 393 570 391 615 421" fill="none" stroke="#eafaff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
